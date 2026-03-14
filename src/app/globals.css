@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #FAF7F2;
+  --color-foreground: #1a1a1a;
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE1;
+  --color-terracotta: #C4613A;
+  --color-terracotta-dark: #A34E2E;
+  --color-terracotta-light: #E8956F;
+  --color-charcoal: #2C2C2C;
+  --color-warm-gray: #8A8278;
+  --color-gold: #B8945F;
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Editorial styling */
+.editorial-heading {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.vogue-badge {
+  border: 1px solid var(--color-terracotta);
+  padding: 6px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+  display: inline-block;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUp 0.8s ease-out 0.2s forwards;
+  opacity: 0;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.8s ease-out 0.4s forwards;
+  opacity: 0;
+}
+
+/* Horizontal rule styling */
+.editorial-rule {
+  border: none;
+  height: 1px;
+  background: var(--color-terracotta);
+  opacity: 0.3;
+}
+
+/* Category card hover */
+.category-card {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+.category-card:hover .category-overlay {
+  opacity: 1;
+}
+
+/* Review quote styling */
+.review-quote {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.review-quote::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-terracotta);
+  opacity: 0.5;
+}
